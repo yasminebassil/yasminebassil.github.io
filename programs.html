@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs &mdash; Yasmine Bassil</title>
+    <link rel="canonical" href="https://yasminebassil.github.io/bio.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Fraunces:ital,opsz,wght@1,9..144,300..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+
+    <style>
+        /* ---------- Page chrome: nav ---------- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+        }
+        /* same as the homepage: open at the top of the page, solid once content scrolls under it */
+        nav.scrolled {
+            background-color: var(--paper);
+            box-shadow: 0 1px 0 var(--rule-soft);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .logo {
+            font-family: 'Fraunces', var(--display);
+            font-optical-sizing: auto;
+            font-variation-settings: 'SOFT' 45, 'WONK' 1;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2rem; align-items: center; list-style: none; }
+        /* the menu is set in the wordmark's typeface; the current page gets a mulberry underline */
+        .nav-links a {
+            font-family: 'Fraunces', var(--display);
+            font-optical-sizing: auto;
+            font-variation-settings: 'SOFT' 45, 'WONK' 1;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--mulberry); }
+        .nav-links a.active { color: var(--oxblood); border-bottom-color: var(--mulberry); }
+        .nav-links a.nav-past { opacity: 0.45; }
+        .nav-links a.nav-past:hover { opacity: 0.7; }
+        /* contact: an envelope at the end of the nav; the word shows in the phone menu */
+        .nav-links a.nav-contact { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .nav-links a.nav-contact svg { width: 17px; height: 17px; }
+        .nav-links a.nav-contact span { display: none; }
+        .nav-links.open a.nav-contact span { display: inline; }
+        .mobile-nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .mobile-nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+
+        /* ---------- The sheet: one card of paper on a warm desk ---------- */
+        /* the desk: a neutral step darker than the sheet */
+        body { background: var(--paper-warm); }
+        .page-inner {
+            width: 92%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 6.25rem 0 4rem;
+        }
+        .sheet {
+            position: relative;
+            background: var(--paper);
+            border-radius: 12px;
+            padding: 3rem 3rem 3.5rem;
+            box-shadow: 0 1px 2px rgba(44, 40, 37, 0.04), 0 12px 32px rgba(44, 40, 37, 0.06);
+        }
+
+        /* ---------- Utility bar: who / where ---------- */
+        .utility-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+            font-family: var(--meta);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 2.5rem;
+        }
+
+        /* ---------- Numbered labels (rail items and section heads share them) ---------- */
+        .num-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--meta);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--mulberry);
+            margin-bottom: 0.7rem;
+        }
+        .num-label .num { color: var(--mulberry); }
+        .section-head {
+            margin: 4.25rem 0 1.9rem;
+            padding-top: 1.3rem;
+            border-top: 1px solid var(--rule);
+            scroll-margin-top: 5rem;
+        }
+        /* the first two dividers sit a little closer to what comes before them than the rest */
+        #bio-aside, #bio-education { margin-top: 3.25rem; }
+
+        /* ---------- Hero: headline + author on the left, facts rail on the right ---------- */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 3rem;
+            align-items: start;
+        }
+        .hero-headline {
+            font-family: 'Fraunces', var(--display);
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-size: 3.3rem;
+            line-height: 1.12;
+            letter-spacing: -0.015em;
+            color: var(--oxblood);
+            margin-bottom: 1.5rem;
+            max-width: 17em;
+        }
+        .hero-headline em { font-style: italic; color: var(--mulberry); }
+
+        /* The author card: no box. The name is a bilingual lockup, English over Arabic at equal
+           weight, joined by a rule that carries the title; tagline and status sit to the side. */
+        .author { max-width: 46rem; margin: 2.2rem 0 2.3rem; }
+        /* now playing: a small boxed player, like a music app's. It plays by itself; the buttons pause it or step forward and back. */
+        .rail-item.np { padding: 0; border-bottom: none; }
+        .player { display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--rule); border-radius: 14px; padding: 0.75rem 1rem 0.7rem; }
+        .player-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; }
+        .player .num-label { margin-bottom: 0; }
+        .player-title { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+        .player-word { font-family: 'Fraunces', var(--display); font-optical-sizing: auto; font-variation-settings: 'SOFT' 45, 'WONK' 1; font-style: italic; font-weight: 300; font-size: 1.12rem; line-height: 1.2; color: var(--mulberry); white-space: nowrap; transition: opacity 0.3s ease; }
+        .player-word.out { opacity: 0; }
+        .player-artist { margin-top: 0.15rem; font-family: var(--meta); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        /* the bar fills once per word */
+        .player-bar { height: 2px; margin: 0.6rem 0 0.55rem; background: var(--rule); border-radius: 2px; overflow: hidden; }
+        .player-bar i { display: block; height: 100%; width: 0; background: var(--mulberry); }
+        .player-bar i.run { animation: player-fill 2.8s linear forwards; }
+        .player.paused .player-bar i { animation-play-state: paused; }
+        @keyframes player-fill { to { width: 100%; } }
+        .player-controls { display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+        .player-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--muted); cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+        .player-btn:hover { color: var(--mulberry); border-color: var(--mulberry); }
+        .player-btn svg { width: 12px; height: 12px; fill: currentColor; }
+        .player-toggle .i-play, .player.paused .player-toggle .i-pause { display: none; }
+        .player.paused .player-toggle .i-play { display: block; }
+        .player-count { font-family: var(--meta); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); }
+        @media (prefers-reduced-motion: reduce) { .player-word { transition: none; } .player-bar { display: none; } }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .author-card {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.75rem;
+            padding: 1.25rem 1.6rem;
+            border: 1px solid rgba(110, 51, 88, 0.45);
+            border-radius: 10px;
+        }
+        .author-photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .lockup { display: inline-flex; flex-direction: column; color: var(--oxblood); }
+        .name-en {
+            font-family: 'Fraunces', var(--display);
+            font-optical-sizing: auto;
+            font-variation-settings: 'SOFT' 45, 'WONK' 1;
+            font-weight: 600;
+            font-size: 1.75rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+        .name-ar {
+            font-family: 'Noto Naskh Arabic', var(--arabic);
+            font-weight: 600;
+            font-size: 2rem;
+            line-height: 1.3;
+            text-align: right;
+        }
+        .name-rule { display: flex; align-items: center; gap: 0.6rem; margin: 0.3rem 0 0.05rem; }
+        /* the rule runs from the left and ends in the title, flush with the right edge both names share */
+        .name-rule::before { content: ''; flex: 1; height: 1px; background: var(--mulberry); }
+        .name-rule span {
+            font-family: var(--meta);
+            font-weight: 500;
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-right: -0.16em;         /* cancels the trailing letter-spacing */
+            color: var(--mulberry);
+        }
+        .author-side { padding-left: 1.75rem; border-left: 1px solid var(--rule); }
+        .author-role { max-width: 13.5rem; font-size: 1.02rem; font-weight: 500; line-height: 1.45; color: var(--mulberry); }
+        /* a tag clipped onto the box's bottom edge: easy to read as something that can come off */
+        .status-badge {
+            position: absolute;
+            right: 1.25rem; bottom: -0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--meta);
+            font-size: 0.62rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            color: #fff;
+            background: var(--sage);
+            border-radius: 999px;
+            padding: 0.3rem 0.7rem;
+        }
+        .status-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #A9D6A4; animation: status-live 1.8s ease-out infinite; }
+        /* a "live" light: the dot dims and brightens while a ring spreads out from it and fades */
+        @keyframes status-live {
+            0%   { opacity: 1;    box-shadow: 0 0 0 0 rgba(169, 214, 164, 0.75); }
+            50%  { opacity: 0.45; }
+            80%  { opacity: 1;    box-shadow: 0 0 0 6px rgba(169, 214, 164, 0); }
+            100% { opacity: 1;    box-shadow: 0 0 0 0 rgba(169, 214, 164, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .status-badge .dot { animation: none; } }
+
+        .prose p { font-size: 1.02rem; line-height: 1.65; color: var(--muted); }
+        .prose p + p { margin-top: 0.85rem; }
+        /* the intro: its first sentence is the one line to take away, so it is set darker and heavier */
+        .prose p.opener { font-size: 1.1rem; }
+        .prose p.opener strong { font-weight: 500; color: var(--ink); }
+        /* the three words the work is built around: same typeface, picked out in mulberry */
+        .prose p.opener em, .prose em.key { font-style: normal; font-weight: 500; color: var(--mulberry); }
+        /* previously / now / next: a line with three points under the intro; it turns dashed for what hasn't happened yet */
+        .timeline { display: grid; grid-template-columns: 1.7fr 1fr 1fr; margin-top: 2.1rem; }
+        .timeline div { position: relative; padding: 1rem 1.6rem 0 0; border-top: 2px solid var(--mulberry); }
+        .timeline div:last-child { padding-right: 0; border-top-style: dashed; }
+        .timeline div::before { content: ''; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--mulberry); box-sizing: border-box; }
+        .timeline div.on::before { background: var(--mulberry); }
+        .timeline dt { font-family: 'Fraunces', var(--display); font-optical-sizing: auto; font-variation-settings: 'SOFT' 45, 'WONK' 1; font-weight: 600; font-size: 1.1rem; color: var(--oxblood); }
+        .timeline dd { font-size: 0.95rem; line-height: 1.55; color: var(--muted); }
+        .prose a, .rail a {
+            color: var(--mulberry);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(110, 51, 88, 0.3);
+            transition: border-color 0.25s ease;
+        }
+        .prose a:hover, .rail a:hover { border-bottom-color: var(--mulberry); }
+        /* a section's onward link, set as a small outlined button */
+        .prose p.more { margin-top: 1.3rem; }
+        .prose a.pill-link { display: inline-block; padding: 0.42rem 1rem 0.46rem; border: 1px solid var(--mulberry); border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--mulberry); transition: background-color 0.25s ease, color 0.25s ease; }
+        .prose a.pill-link:hover { background: var(--mulberry); color: var(--paper); }
+
+        /* a quote in a speech bubble, its tail pointing at the portrait, with a paragraph beside it */
+        .quote-pair { display: grid; grid-template-columns: 20.5rem minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+        .bubble { position: relative; background: var(--blush); border-radius: 16px; padding: 1.05rem 1.2rem 1.15rem; }
+        .bubble::after { content: ''; position: absolute; left: 1.55rem; bottom: -8px; width: 18px; height: 18px; background: var(--blush); transform: rotate(45deg); border-radius: 3px; }
+        .prose .bubble p { font-family: var(--display); font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--oxblood); text-wrap: balance; }
+        .bubble-who { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0 0 0.6rem; }
+        .bubble-who img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+        .bubble-who span { font-family: var(--meta); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+        /* ---------- Facts rail ---------- */
+        .rail-item { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
+        .rail-item:first-child { padding-top: 0; }
+        .rail-item p, .rail-item li { font-size: 0.9rem; line-height: 1.5; color: var(--ink); }
+        .rail-item p + p { margin-top: 0.3rem; }
+        .rail-item ul { list-style: none; }
+        .rail-item li + li { margin-top: 0.35rem; }
+        .rail-item .k {
+            display: block;
+            font-family: var(--meta);
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .rail-item.center ul { text-align: center; }
+        .rail-item li.status { color: var(--sage); }    /* the pill's green */
+
+        /* ---------- Two-column sections: prose + a small rail ---------- */
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 3rem;
+            align-items: start;
+        }
+        .split .prose { max-width: 44rem; }
+        .split .prose.wide { max-width: none; }
+        .prose p.pull {
+            font-family: var(--display);
+            font-size: 1.75rem;
+            line-height: 1.25;
+            color: var(--oxblood);
+            margin-bottom: 1.1rem;
+        }
+
+        /* ---------- Program cards (the reference's reel grid) ---------- */
+        .programs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+        .program {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--paper);
+            color: inherit;
+            text-decoration: none;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .program:hover { border-color: var(--mulberry); transform: translateY(-2px); }
+        .program-top {
+            padding: 1.1rem 1.25rem 1rem;
+            color: #fff;
+            min-height: 6.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .program:nth-child(1) .program-top { background: var(--oxblood); }
+        .program:nth-child(2) .program-top { background: var(--sage); }
+        .program:nth-child(3) .program-top { background: var(--slate); }
+        .program-when {
+            font-family: var(--meta);
+            font-size: 0.66rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+        .program-top h3 {
+            font-family: 'Fraunces', var(--display);
+            font-weight: 600;
+            font-size: 1.18rem;
+            line-height: 1.2;
+            margin-top: 0.3rem;
+        }
+        .program-role {
+            font-family: var(--meta);
+            font-size: 0.68rem;
+            margin-top: 0.35rem;
+            opacity: 0.9;
+        }
+        /* each card carries three numbers; the story lives on the programs page */
+        .program-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; padding: 0.95rem 1.25rem 1.05rem; }
+        .program-metrics b { display: block; font-family: 'Fraunces', var(--display); font-optical-sizing: auto; font-variation-settings: 'SOFT' 45, 'WONK' 1; font-weight: 600; font-size: 1.3rem; line-height: 1.15; color: var(--oxblood); }
+        .program-metrics span { display: block; margin-top: 0.25rem; font-family: var(--meta); font-size: 0.6rem; line-height: 1.35; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+        .programs-more { margin-top: 1.4rem; }
+        .pill-link { display: inline-block; padding: 0.42rem 1rem 0.46rem; border: 1px solid var(--mulberry); border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--mulberry); text-decoration: none; transition: background-color 0.25s ease, color 0.25s ease; }
+        .pill-link:hover { background: var(--mulberry); color: var(--paper); }
+        .receipts {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        .receipt { border-top: 1px solid var(--rule); padding-top: 0.8rem; }
+        .receipt .k {
+            display: block;
+            font-family: var(--meta);
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .receipt .v { font-size: 0.92rem; line-height: 1.45; }
+        .receipt .v small { display: block; color: var(--muted); font-size: 0.82rem; }
+
+        /* ---------- In my own words: one large centred quote ---------- */
+        .quote {
+            position: relative;
+            max-width: 44rem;
+            margin: 3.5rem auto 3.5rem;
+            padding: 0 3rem;
+            text-align: center;
+        }
+        .quote p {
+            font-family: var(--display);
+            font-style: italic;
+            font-size: 2rem;
+            line-height: 1.35;
+            color: var(--oxblood);
+        }
+        .quote::before, .quote::after {
+            position: absolute;
+            font-family: var(--display);
+            font-size: 3.5rem;
+            line-height: 1;
+            color: var(--rule);
+        }
+        .quote::before { content: '\201C'; left: 0; top: -0.6rem; }
+        .quote::after  { content: '\201D'; right: 0; bottom: -1.8rem; }
+
+        /* ---------- Currently: small facts in a grid ---------- */
+        .now-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; }
+        .now-item { border-top: 1px solid var(--rule-soft); padding: 0.9rem 0 1.1rem; font-size: 0.9rem; line-height: 1.5; }
+        .now-item strong {
+            display: block;
+            font-family: var(--meta);
+            font-weight: 500;
+            font-size: 0.6rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.25rem;
+        }
+        .now-item a { color: var(--mulberry); text-decoration: none; border-bottom: 1px solid rgba(110, 51, 88, 0.3); }
+
+        /* ---------- Funding & awards ---------- */
+        .awards { border-top: 1px solid var(--rule-soft); }
+        .award {
+            display: grid;
+            grid-template-columns: 8.5rem minmax(0, 1fr);
+            gap: 1.5rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--rule-soft);
+        }
+        .award-when { font-family: var(--meta); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); padding-top: 0.25rem; }
+        .award-what { font-weight: 500; }
+        .award-who { display: block; color: var(--muted); font-size: 0.9rem; }
+
+        /* ---------- Places you can find me: the card wall ---------- */
+        .places { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.1rem; }
+        .place {
+            position: relative;
+            grid-column: span 2;
+            min-height: 12rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem 1.5rem;
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .place:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(44, 40, 37, 0.16); }
+        .place--wide { grid-column: span 4; }
+        .place--half { grid-column: span 3; }
+        .place h3 { font-family: 'Fraunces', var(--display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; }
+        .place p { font-size: 0.88rem; line-height: 1.5; margin-top: 0.4rem; opacity: 0.92; max-width: 26rem; }
+        .place .receipt-line { font-family: var(--meta); font-size: 0.68rem; letter-spacing: 0.06em; margin-top: 0.5rem; opacity: 0.9; }
+        .place .cta { font-family: var(--meta); font-size: 0.7rem; margin-top: 0.8rem; border-bottom: 1px solid rgba(255, 255, 255, 0.5); padding-bottom: 1px; }
+        .place--cv       { background: var(--oxblood); }
+        .place--research { background: var(--slate); }
+        .place--creative { background: var(--sage); }
+        .place--band     { background: var(--mulberry); }
+        .place--thoughts { background: var(--sage); }
+        .place--photo {
+            background: linear-gradient(rgba(68, 24, 29, 0.55), rgba(68, 24, 29, 0.72)), url('img/profile.jpg') center 30% / cover;
+        }
+        .place--light {
+            background: var(--blush);
+            color: var(--ink);
+            min-height: 6.5rem;
+        }
+        .place--light h3 { font-size: 1.1rem; }
+        .place--light .cta { border-bottom-color: rgba(110, 51, 88, 0.4); color: var(--mulberry); margin-top: 0.4rem; }
+        /* the finjan motif, ghosted into a card corner */
+        .place .motif {
+            position: absolute;
+            right: 1rem; bottom: 0.9rem;
+            width: 30px;
+            margin: 0;
+            opacity: 0.55;
+        }
+        .place .motif .petal, .place .motif .stem { stroke: #fff; }
+        .place .motif .blade { fill: #fff; }
+
+        footer {
+            text-align: center;
+            padding: 0 2rem 2.5rem;
+            font-family: var(--meta);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--muted);
+        }
+
+        /* Wide screens only: the headline's last line ("research.") leaves the rest of its row
+           empty, so a slightly smaller author card tucks in there. Below this width the headline
+           wraps differently and the card goes back under it. */
+        @media (min-width: 1420px) {
+            .author { display: flex; align-items: flex-end; justify-content: space-between; max-width: none; margin: -4.3rem 0 2rem; }
+            /* the label takes the gap beside the tucked card */
+            .author > .num-label { margin-bottom: -0.9rem; }
+            .author-card { gap: 1.25rem; padding: 0.7rem 1.2rem 0.7rem 0.9rem; background: var(--paper); }
+            .author-photo { width: 94px; height: 94px; }
+            .name-en { font-size: 1.5rem; }
+            .name-ar { font-size: 1.7rem; }
+            .author-side { padding-left: 1.1rem; }
+            .author-role { font-size: 0.95rem; max-width: 12.5rem; }
+        }
+
+        /* ---------- Narrower screens ---------- */
+        @media (max-width: 1000px) {
+            .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+            .hero-headline { font-size: 2.6rem; }
+            .programs, .receipts { grid-template-columns: minmax(0, 1fr); }
+            .now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .place, .place--wide, .place--half { grid-column: span 6; }
+            .place--light { grid-column: span 3; }
+        }
+        @media (max-width: 900px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--paper);
+                padding: 1.25rem 1.5rem;
+                border-bottom: 1px solid var(--rule-soft);
+            }
+            .mobile-nav-toggle { display: block; }
+        }
+        @media (max-width: 600px) {
+            /* on a phone the line turns to run down the side */
+            .timeline { display: block; margin: 1.8rem 0 0 0.4rem; }
+            .timeline div { padding: 0 0 1.15rem 1.6rem; border-top: none; border-left: 2px solid var(--mulberry); }
+            .timeline div:last-child { padding-bottom: 0; border-top: none; border-left-style: dashed; }
+            .timeline div::before { left: -7px; top: 0.45rem; }
+            .page-inner { width: 100%; padding: 5.5rem 0.75rem 3rem; }
+            .sheet { padding: 1.75rem 1.25rem 2.25rem; }
+            .hero-headline { font-size: 2.1rem; }
+            .author-card { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; padding: 1.1rem 1.1rem 1.5rem; }
+            .author-photo { width: 76px; height: 76px; }
+            .name-en { font-size: 1.5rem; }
+            .name-ar { font-size: 1.7rem; }
+            .author-side { flex-basis: 100%; padding-left: 0; border-left: none; }
+            .author-role { max-width: none; }
+            .quote-pair { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+            .quote { padding: 0 1.5rem; }
+            .quote p { font-size: 1.5rem; }
+            .now-grid { grid-template-columns: minmax(0, 1fr); }
+            .award { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+            .place--light { grid-column: span 6; }
+        }
+    </style>
+    <style>
+        /* programs page: one block per program, on the bio page's sheet, rail and labels */
+        .prog-head { max-width: 46rem; margin-bottom: 0.5rem; }
+        .prog-head .hero-headline { margin-bottom: 1.1rem; }
+        .prog-role { font-family: var(--meta); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin: -0.5rem 0 0.8rem; }
+        .prose p.prog-role { font-size: 0.72rem; color: var(--sage); }
+        /* what kind of work each program was */
+        .prog-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1.1rem; }
+        .prog-tags li { padding: 0.2rem 0.65rem 0.24rem; border-radius: 999px; background: var(--blush); font-size: 0.78rem; color: var(--oxblood); }
+        .prog-media { margin-top: 1.4rem; padding: 1.6rem 1rem; border: 1px dashed var(--rule); border-radius: 10px; text-align: center; font-family: var(--meta); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .prose p.prog-media { font-size: 0.66rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">yasmine bassil</a>
+        <ul class="nav-links">
+            <li><a href="index.html">home</a></li>
+            <li><a href="bio.html">bio</a></li>
+            <li><a href="cv.html">cv</a></li>
+            <li><a href="research.html">research</a></li>
+            <li><a href="thoughts.html">thoughts</a></li>
+            <li><a href="music.html">creative</a></li>
+            <li><a href="/defense" class="nav-past">defense</a></li>
+            <li><a href="contact.html" class="nav-contact" aria-label="Contact"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg><span>contact</span></a></li>
+        </ul>
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <main class="page-inner">
+        <div class="sheet">
+            <div class="utility-bar">
+                <span>Neuroscientist &mdash; Research Leader &mdash; Program Builder</span>
+                <span>Atlanta, GA</span>
+            </div>
+
+            <div class="prog-head">
+                <h1 class="hero-headline">The programs, teams, and communities I've <em>built and led</em>.</h1>
+                <div class="prose"><p>Seven organizations across Emory, Georgia Tech, and the wider neuroscience community, newest first. Each one was left with more structure than it started with.</p></div>
+            </div>
+
+            <div class="section-head num-label" id="arabs-in-neuroscience"><span class="num">01</span> 2024 &mdash; 2025</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Arabs in Neuroscience</p>
+                    <p class="prog-role">Internal Affairs Lead</p>
+                    <ul class="prog-tags"><li>organizational design</li><li>community building</li><li>communications</li></ul>
+                    <p>Proposed and established this role on the executive board of an international nonprofit connecting Arab neuroscientists. Led its restructuring into a 3-tier membership model, set up regular communication from leadership to members, and co-led its first conference social at the Society for Neuroscience meeting.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">membership model</span>3-tier</li><li><span class="k">conference social</span>1st</li><li><span class="k">member reports</span>biweekly</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="graduates-in-neuroscience"><span class="num">02</span> 2023 &mdash; 2025</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Graduates in Neuroscience</p>
+                    <p class="prog-role">Co-President</p>
+                    <ul class="prog-tags"><li>team leadership</li><li>organizational design</li><li>stakeholder liaison</li></ul>
+                    <p>Led a 22-member board across 12 roles as primary liaison between 120+ PhD students and program leadership. Built the organization's first documentation system, defined officer responsibilities, operationalized role transitions, and created its budget infrastructure &mdash; the things that let it survive turnover.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">PhD students</span>120+</li><li><span class="k">board members</span>22</li><li><span class="k">events a year</span>10+</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="training-program"><span class="num">03</span> 2021 &mdash; 2023</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Computational Neural Engineering Training Program</p>
+                    <p class="prog-role">Annual Events Committee Lead</p>
+                    <ul class="prog-tags"><li>event programming</li><li>partnership development</li></ul>
+                    <p>Led the Annual Events Committee, planning cross-institutional programming for 90+ trainees across Georgia Tech and Emory, including an all-day Research Expo, new member orientation, and annual retreats. Organized the annual Advisory Board Visitation Day for 50+ faculty, board members, and trainees.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">trainees</span>90+</li><li><span class="k">at advisory board day</span>50+</li><li><span class="k">institutions</span>2</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="dei-committee"><span class="num">04</span> 2021 &mdash; 2023</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Diversity, Equity, &amp; Inclusion Committee</p>
+                    <p class="prog-role">Co-Chair</p>
+                    <ul class="prog-tags"><li>team leadership</li><li>change management</li><li>partnership development</li></ul>
+                    <p>Co-led a 17-member committee across 3 subcommittees and 2 faculty representatives in Emory's Neuroscience Graduate Program. Reviewed admissions to identify and reduce bias, revised curriculum modules, and partnered with Emory's DEI office to launch an unconscious bias certificate training adopted program-wide.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">committee members</span>17</li><li><span class="k">subcommittees</span>3</li><li><span class="k">training adopted</span>program-wide</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="brainhack-atl"><span class="num">05</span> 2019</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Brainhack ATL</p>
+                    <p class="prog-role">Founder &amp; Organizing Committee Chair</p>
+                    <ul class="prog-tags"><li>program building</li><li>partnership development</li><li>fundraising</li><li>team leadership</li></ul>
+                    <p>Created Atlanta's first Brainhack: led a 13-member committee across four Atlanta institutions to build a 3-day computational neuroscience hackathon, with 3 project tracks and 6 faculty speakers.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">raised</span>$35K</li><li><span class="k">applications</span>90+</li><li><span class="k">institutions</span>9</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="international-ambassadors"><span class="num">06</span> 2018 &mdash; 2019</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">International Ambassadors, Georgia Tech</p>
+                    <p class="prog-role">Vice President of External Affairs</p>
+                    <ul class="prog-tags"><li>event programming</li><li>team leadership</li><li>community building</li></ul>
+                    <p>Led a committee of 14 to plan campus events for 2,000+ students, including Night Market and Culture Fest, each drawing 1,000+ students. Created the International Student Welcome Gala, a new annual event for 100+ newly accepted international students.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">students reached</span>2,000+</li><li><span class="k">committee members</span>14</li><li><span class="k">at the new welcome gala</span>100+</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-head num-label" id="undergraduate-research-ambassadors"><span class="num">07</span> 2017 &mdash; 2020</div>
+            <div class="split">
+                <div class="prose">
+                    <p class="pull">Undergraduate Research Ambassadors, Georgia Tech</p>
+                    <p class="prog-role">President</p>
+                    <ul class="prog-tags"><li>program building</li><li>organizational design</li><li>team leadership</li></ul>
+                    <p>Established the full operational structure of a 22-member undergraduate research organization, with committees across 4 functional areas and a portfolio of 110+ research opportunities across 34 majors.</p>
+                    <p class="prog-media">Photos and video to come</p>
+                </div>
+                <aside class="rail">
+                    <div class="rail-item">
+                        <span class="num-label">By The Numbers</span>
+                        <ul><li><span class="k">students a semester</span>1,000+</li><li><span class="k">placed with labs a semester</span>150+</li><li><span class="k">members</span>22</li></ul>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>&copy; 2026 Yasmine Bassil</footer>
+
+    <script>
+        // ---- Nav turns solid once the page scrolls ----
+        (function () {
+            var nav = document.querySelector('nav');
+            function update() { nav.classList.toggle('scrolled', window.pageYOffset > 8); }
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+
+        // ---- Mobile nav ----
+        (function () {
+            var toggle = document.querySelector('.mobile-nav-toggle');
+            var links = document.querySelector('.nav-links');
+            if (toggle && links) {
+                toggle.addEventListener('click', function () { links.classList.toggle('open'); });
+                links.addEventListener('click', function (e) {
+                    if (e.target.tagName === 'A') links.classList.remove('open');
+                });
+            }
+        })();
+
+        // now playing: the word changes every few seconds; pause stops it, skip and back move at once
+        (function () {
+            var player = document.querySelector('.player');
+            if (!player) return;
+            var word = player.querySelector('.player-word');
+            var toggle = player.querySelector('.player-toggle');
+            var words = ['neuroscientist', 'musician', 'program builder', 'organizer', 'mentor', 'plant parent', 'partnerships developer', 'research leader', 'science communicator', 'pianist', 'amateur chef', 'beginner potter', 'tool creator', 'community builder', 'color-coder', 'vocalist', 'dabke line leader', 'oxford comma enthusiast'];
+            var i = 0, timer = null;
+            var count = player.querySelector('.player-count');
+            function showCount() { count.textContent = (i + 1) + '/' + words.length; }
+            var bar = player.querySelector('.player-bar i');
+            function restartBar() { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+            showCount();
+            function next(step) {
+                step = step === -1 ? -1 : 1;
+                if (timer) restartBar();
+                word.classList.add('out');
+                setTimeout(function () {
+                    i = (i + step + words.length) % words.length;
+                    word.textContent = words[i];
+                    showCount();
+                    word.classList.remove('out');
+                }, 300);
+            }
+            function play() { timer = setInterval(next, 2800); restartBar(); player.classList.remove('paused'); toggle.setAttribute('aria-label', 'Pause'); }
+            function pause() { clearInterval(timer); timer = null; player.classList.add('paused'); toggle.setAttribute('aria-label', 'Play'); }
+            toggle.addEventListener('click', function () { timer ? pause() : play(); });
+            function jump(step) {
+                next(step);
+                if (timer) { clearInterval(timer); timer = setInterval(next, 2800); }
+            }
+            player.querySelector('.player-skip').addEventListener('click', function () { jump(1); });
+            player.querySelector('.player-back').addEventListener('click', function () { jump(-1); });
+            // the box takes the height of the quote bubble beside it, so their top and bottom edges line up
+            var bubble = document.querySelector('.bubble');
+            function matchBubble() {
+                player.style.minHeight = '';
+                if (!bubble) return;
+                var sideBySide = Math.abs(bubble.getBoundingClientRect().top - player.getBoundingClientRect().top) < 6;
+                if (sideBySide) player.style.minHeight = bubble.offsetHeight + 'px';
+            }
+            matchBubble();
+            window.addEventListener('resize', matchBubble);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchBubble);
+            // starts playing, unless the visitor has asked their device for less motion
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
+        })();
+    </script>
+</body>
+</html>
