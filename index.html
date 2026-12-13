@@ -191,6 +191,14 @@
             pointer-events: none;
         }
 
+        @media (min-width: 901px) {
+            .hero {
+                justify-content: flex-start;
+                padding-left: min(calc(20vw + 0.395 * max(100vw, 150vh) + 1.5rem), calc(100vw - 31rem));
+            }
+            .hero-content { margin: 0 auto; max-width: none; padding: 6rem 1rem 3rem; }
+        }
+
         /* ---------- Mobile ---------- */
         @media (max-width: 900px) {
             nav { padding: 1rem 1.5rem; }
@@ -238,7 +246,7 @@
             <h1 class="hero-name">
                 <span class="wordmark"><span class="wm-line">yasmine</span><span class="wm-line">bassil<span class="wm-phd">, phd</span></span></span>
             </h1>
-            <p class="hero-title">neuroscientist. research operations. program builder.</p>
+            <p class="hero-title">research operations. open science. people leadership.<br>neuroscientist.</p>
             <p class="hero-tagline">research engagement manager, georgia tech<br>phd, emory &middot; nsf fellow</p>
             <div class="hero-links">
                 <div class="email-wrapper">
