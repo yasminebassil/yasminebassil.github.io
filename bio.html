@@ -144,6 +144,8 @@
             max-width: 17em;
         }
         .hero-headline em { font-style: italic; color: var(--mulberry); }
+        /* from laptop width up, sized so the headline sits on two lines */
+        @media (min-width: 1200px) { .hero-headline { font-size: min(3rem, calc(5.4vw - 26.5px)); } }
 
         /* The author card: no box. The name is a bilingual lockup, English over Arabic at equal
            weight, joined by a rule that carries the title; tagline and status sit to the side. */
@@ -527,21 +529,6 @@
             color: var(--muted);
         }
 
-        /* Wide screens only: the headline's last line ("research.") leaves the rest of its row
-           empty, so a slightly smaller author card tucks in there. Below this width the headline
-           wraps differently and the card goes back under it. */
-        @media (min-width: 1420px) {
-            .author { display: flex; align-items: flex-end; justify-content: space-between; max-width: none; margin: -4.3rem 0 2rem; }
-            /* the label takes the gap beside the tucked card */
-            .author > .num-label { margin-bottom: -0.9rem; }
-            .author-card { gap: 1.25rem; padding: 0.7rem 1.2rem 0.7rem 0.9rem; background: var(--paper); }
-            .author-photo { width: 94px; height: 94px; }
-            .name-en { font-size: 1.5rem; }
-            .name-ar { font-size: 1.7rem; }
-            .author-side { padding-left: 1.1rem; }
-            .author-role { font-size: 0.95rem; max-width: 12.5rem; }
-        }
-
         /* ---------- Narrower screens ---------- */
         @media (max-width: 1000px) {
             .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -604,10 +591,7 @@
             <li><a href="index.html">home</a></li>
             <li><a href="bio.html" class="active">bio</a></li>
             <li><a href="cv.html">cv</a></li>
-            <li><a href="research.html">research</a></li>
-            <li><a href="thoughts.html">thoughts</a></li>
             <li><a href="music.html">creative</a></li>
-            <li><a href="/defense" class="nav-past">defense</a></li>
         </ul>
         <button class="mobile-nav-toggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
@@ -617,13 +601,13 @@
     <main class="page-inner">
         <div class="sheet">
             <div class="utility-bar">
-                <span>Neuroscientist &mdash; Research Leader &mdash; Program Builder</span>
+                <span>Neuroscientist &mdash; Research Operations &mdash; Program Builder</span>
                 <span>Atlanta, GA</span>
             </div>
 
             <div class="hero" id="bio-intro">
                 <div class="hero-left">
-                    <h1 class="hero-headline">Building the <em>structures and systems</em> that support scientific research.</h1>
+                    <h1 class="hero-headline">Building the <em>structures and systems</em> that support <em>open</em> scientific research.</h1>
 
                     <div class="author">
                         <span class="num-label"><span class="num">00</span> The Author</span>
@@ -635,18 +619,18 @@
                                 <span class="name-ar" dir="rtl" lang="ar">&#1610;&#1575;&#1587;&#1605;&#1610;&#1606; &#1576;&#1575;&#1587;&#1610;&#1604;</span>
                             </div>
                             <div class="author-side">
-                                <p class="author-role">neuroscientist. research leader. program builder.</p>
+                                <p class="author-role">neuroscientist. research operations. program builder.</p>
                             </div>
-                            <span class="status-badge"><span class="dot"></span>open to work &amp; relocation</span>
+                            <span class="status-badge"><span class="dot"></span>open to relocation</span>
                         </div>
                     </div>
 
                     <div class="prose">
-                        <p class="opener"><strong>I'm a neuroscientist who builds the structures behind scientific research: programs, partnerships, tools, and teams.</strong> I center <em>people</em>, <em>connection</em>, and <em>creativity</em> in my work, and I thrive when I can create something that outlasts me.</p>
+                        <p class="opener"><strong>I'm a neuroscientist who builds the structures behind open scientific research: programs, partnerships, tools, and teams.</strong> I center <em>people</em>, <em>connection</em>, and <em>creativity</em> in my work, and I thrive when I can create something that outlasts me.</p>
                         <dl class="timeline">
-                            <div><dt>previously</dt><dd>NSF Graduate Research Fellow. Founded a novel navigation research program and Brainhack ATL. Built or led 6 more academic &amp; nonprofit organizations.</dd></div>
-                            <div class="on"><dt>now</dt><dd>Research Scientist, Neural Plasticity Research Lab, Emory University.</dd></div>
-                            <div><dt>next</dt><dd>Open to roles leading scientific programs and partnerships.</dd></div>
+                            <div><dt>previously</dt><dd>Research Scientist @ Emory University. NSF Graduate Research Fellow. Founded a novel research program on aging &amp; spatial navigation and Brainhack ATL. Built or led 6 more academic &amp; nonprofit organizations.</dd></div>
+                            <div class="on"><dt>now</dt><dd>Research Engagement Manager, Neuroscience (INNS) and Data Science &amp; Engineering (IDEaS), Georgia Tech.</dd></div>
+                            <div><dt>next</dt><dd>Open to roles leading scientific programs, partnerships, and open science operations.</dd></div>
                         </dl>
                     </div>
                 </div>
@@ -656,13 +640,13 @@
                         <span class="num-label">Now</span>
                         <ul>
                             <li>Atlanta, Georgia</li>
-                            <li>Research Scientist, <a href="https://npresearchlab.com" target="_blank" rel="noopener">Neural Plasticity Research Lab</a>, Emory University</li>
-                            <li class="status">Open to work &middot; open to relocation</li>
+                            <li>Research Engagement Manager, Neuroscience (INNS) and Data Science &amp; Engineering (IDEaS), Georgia Tech</li>
+                            <li class="status">Open to relocation</li>
                         </ul>
                     </div>
                     <div class="rail-item">
                         <span class="num-label">Focus</span>
-                        <p>Scientific program leadership and partnerships in neuroscience and the life sciences.</p>
+                        <p>Scientific program leadership, partnerships, and open science in neuroscience and the life sciences.</p>
                     </div>
                     <div class="rail-item">
                         <span class="num-label">Get In Touch</span>
@@ -692,12 +676,12 @@
                         <div class="player">
                             <div class="player-head">
                                 <span class="num-label">Now Playing</span>
-                                <span class="player-count" aria-hidden="true">1/18</span>
+                                <span class="player-count" aria-hidden="true">1/19</span>
                             </div>
                             <div class="player-track">
                                 <div class="player-title">
                                     <span class="player-word" aria-hidden="true">neuroscientist</span>
-                                    <span class="sr-only">neuroscientist, musician, program builder, organizer, mentor, plant parent, partnerships developer, research leader, science communicator, pianist, amateur chef, beginner potter, tool creator, community builder, color-coder, vocalist, dabke line leader, and oxford comma enthusiast</span>
+                                    <span class="sr-only">neuroscientist, open-science advocate, musician, program builder, organizer, mentor, plant parent, partnerships developer, research leader, science communicator, pianist, amateur chef, beginner potter, tool creator, community builder, color-coder, vocalist, dabke line leader, and oxford comma enthusiast</span>
                                     <span class="player-artist">yasmine bassil</span>
                                 </div>
                             </div>
@@ -724,10 +708,10 @@
             <div class="split">
                 <div class="prose">
                     <p class="pull">Cognitive neuroscientist by training, with research in brain dynamics &amp; networks, spatial navigation, and aging.</p>
-                    <p>My research asks how aging changes the brain's navigation systems, using neuroimaging, neurostimulation, virtual reality, and clinical assessments.</p>
-                    <p>As an <a href="https://www.nsfgrfp.org/" target="_blank" rel="noopener">NSF Graduate Research Fellow</a> in the <a href="https://npresearchlab.com" target="_blank" rel="noopener">Neural Plasticity Research Lab</a>, I built the lab's first navigation research program from the ground up, securing $260K+ in competitive funding to support it. Over 6 years, I led and mentored a team of 16 researchers, enrolled 116+ participants, and built 5+ lab partnerships.</p>
-                    <p>I hold a PhD in Neuroscience from Emory University and a BS in Neuroscience from the Georgia Institute of Technology, where I worked with Dr. Shella Keilholz in the <a href="https://sites.google.com/view/keilholz-lab/home" target="_blank" rel="noopener">Keilholz MIND Lab</a> on resting-state brain connectivity in ADHD, PTSD, and sleep disorders.</p>
-                    <p>My research has led to 7 peer-reviewed publications, 20 conference presentations, and 17 invited talks, all listed on my <a href="cv.html">cv</a>.</p>
+                    <p>My research background is in how aging changes the brain's navigation systems, using neuroimaging, neurostimulation, virtual reality, and clinical assessments.</p>
+                    <p>At the <a href="https://npresearchlab.com" target="_blank" rel="noopener">Neural Plasticity Research Lab</a>, first as an <a href="https://www.nsfgrfp.org/" target="_blank" rel="noopener">NSF Graduate Research Fellow</a> and then as a Research Scientist, I built the lab's first navigation research program from the ground up, securing $260K+ in competitive funding to support it. Over 6 years, I led and mentored a team of 16 researchers, enrolled 110+ participants, and built 5+ lab partnerships.</p>
+                    <p>I hold a PhD in Neuroscience from Emory University and a BS in Neuroscience from the Georgia Institute of Technology, where I worked with Dr. Shella Keilholz in the <a href="https://sites.google.com/view/keilholz-lab/home" target="_blank" rel="noopener">Keilholz MIND Lab</a> on resting-state brain connectivity in ADHD, PTSD, and sleep disorders. There, I worked with open data from the start, co-authoring a <em>NeuroImage: Clinical</em> paper using the public ADHD-200 dataset, and led an independent, published thesis on hypersomnia and narcolepsy in collaboration with the Emory Brain Health Center.</p>
+                    <p>My research has led to 7 publications, 12 conference presentations, and 17 invited talks, all listed on my <a href="cv.html">cv</a>. I build in the open: tools and data on 7 GitHub repos and OSF, public before journal submission; MRI data organized in BIDS, the machine-readable community standard, and prepared for OpenNeuro; and preprints on bioRxiv and PsyArXiv.</p>
                 </div>
                 <aside class="rail">
                     <div class="rail-item">
@@ -787,6 +771,7 @@
                     <div class="program-top">
                         <span class="program-when">2019 &middot; Brainhack Global</span>
                         <h3>Brainhack ATL</h3>
+                        <span class="program-role">an open neuroscience hackathon</span>
                         <span class="program-role">Founder &amp; Organizing Committee Chair</span>
                     </div>
                     <div class="program-metrics"><div><b>$35K</b><span>raised</span></div><div><b>90+</b><span>applications</span></div><div><b>10</b><span>institutions</span></div></div>
@@ -881,7 +866,7 @@
             <div class="places">
                 <a href="cv.html" class="place place--wide place--cv">
                     <h3>CV</h3>
-                    <span class="receipt-line">7 publications &middot; 20 presentations &middot; 17 invited talks &middot; $260K+ funding</span>
+                    <span class="receipt-line">7 publications &middot; 12 conference presentations &middot; 17 invited talks &middot; $260K+ funding</span>
                     <span class="cta">See the full cv &rarr;</span>
                     <svg class="motif" viewBox="0 0 24 42" aria-hidden="true">
                         <path class="petal" d="M12,25.5 C5.5,22.5 2.2,15 2.2,3.5 L7,12.5 L12,1.5 L17,12.5 L21.8,3.5 C21.8,15 18.5,22.5 12,25.5 Z"/>
@@ -897,17 +882,12 @@
                     <p>The person behind the work.</p>
                     <span class="cta">Back to the start &rarr;</span>
                 </a>
-                <a href="research.html" class="place place--research">
-                    <h3>Research</h3>
-                    <p>How aging changes the brain's navigation systems.</p>
-                    <span class="cta">Read the research &rarr;</span>
-                </a>
-                <a href="music.html" class="place place--creative">
+                <a href="music.html" class="place place--half place--creative">
                     <h3>Creative</h3>
                     <p>Music, pottery, block printing, and everything else I make.</p>
                     <span class="cta">Creative work &rarr;</span>
                 </a>
-                <a href="https://www.labratband.com" target="_blank" rel="noopener" class="place place--band">
+                <a href="https://www.labratband.com" target="_blank" rel="noopener" class="place place--half place--band">
                     <h3>la brat band</h3>
                     <p>Piano and lead vocals (and occasionally bass!).</p>
                     <span class="cta">labratband.com &rarr;</span>
@@ -923,6 +903,18 @@
                 <a href="https://scholar.google.com/citations?user=mcp_4HQAAAAJ" target="_blank" rel="noopener" class="place place--light">
                     <h3>Scholar</h3>
                     <span class="cta">google scholar</span>
+                </a>
+                <a href="https://github.com/yasminebassil" target="_blank" rel="noopener" class="place place--light">
+                    <h3>GitHub</h3>
+                    <span class="cta">/yasminebassil</span>
+                </a>
+                <a href="https://orcid.org/0000-0003-4552-0774" target="_blank" rel="noopener" class="place place--light">
+                    <h3>ORCID</h3>
+                    <span class="cta">0000-0003-4552-0774</span>
+                </a>
+                <a href="https://osf.io/p4saf" target="_blank" rel="noopener" class="place place--light">
+                    <h3>OSF</h3>
+                    <span class="cta">osf.io/p4saf</span>
                 </a>
             </div>
         </div>
@@ -957,7 +949,7 @@
             if (!player) return;
             var word = player.querySelector('.player-word');
             var toggle = player.querySelector('.player-toggle');
-            var words = ['neuroscientist', 'musician', 'program builder', 'organizer', 'mentor', 'plant parent', 'partnerships developer', 'research leader', 'science communicator', 'pianist', 'amateur chef', 'beginner potter', 'tool creator', 'community builder', 'color-coder', 'vocalist', 'dabke line leader', 'oxford comma enthusiast'];
+            var words = ['neuroscientist', 'open-science advocate', 'musician', 'program builder', 'organizer', 'mentor', 'plant parent', 'partnerships developer', 'research leader', 'science communicator', 'pianist', 'amateur chef', 'beginner potter', 'tool creator', 'community builder', 'color-coder', 'vocalist', 'dabke line leader', 'oxford comma enthusiast'];
             var i = 0, timer = null;
             var count = player.querySelector('.player-count');
             function showCount() { count.textContent = (i + 1) + '/' + words.length; }
