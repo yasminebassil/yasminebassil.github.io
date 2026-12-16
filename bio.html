@@ -582,6 +582,24 @@
         .logo { white-space: nowrap; }
         @media (max-width: 1100px) { .nav-links { gap: 1.3rem; } }
         @media (min-width: 901px) and (max-width: 990px) { nav { padding-left: 2rem; padding-right: 2rem; } .nav-links { gap: 1rem; } }
+    
+        .os-intro { max-width: 44rem; }
+        .os-track { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 2.25rem; position: relative; counter-reset: os; }
+        .os-track::before { content: ""; position: absolute; top: 0.42rem; left: 0.4rem; right: 0; height: 1px; background: repeating-linear-gradient(90deg, var(--mulberry) 0 6px, transparent 6px 11px); opacity: 0.55; }
+        .os-track li { position: relative; padding-top: 1.6rem; }
+        .os-track li::before { content: ""; position: absolute; top: 0; left: 0; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--mulberry); }
+        .os-track li:last-child::before { background: var(--mulberry); }
+        .os-step { display: block; font-family: var(--meta); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+        .os-track h4 { margin: 0.35rem 0 0.4rem; font-family: 'Fraunces', var(--display); font-variation-settings: 'SOFT' 45, 'WONK' 1; font-weight: 600; font-size: 1.15rem; color: var(--oxblood); }
+        .os-track p { font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
+        .os-track a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(110,51,88,.35); }
+        .os-track a:hover { border-bottom-color: var(--mulberry); }
+        @media (max-width: 900px) {
+            .os-track { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 1.6rem; }
+            .os-track::before { top: 0.4rem; bottom: 0.4rem; left: 0.42rem; right: auto; width: 1px; height: auto; background: repeating-linear-gradient(180deg, var(--mulberry) 0 6px, transparent 6px 11px); }
+            .os-track li { padding-top: 0; }
+            .os-track li::before { left: -1.6rem; top: 0.1rem; }
+        }
     </style>
 </head>
 <body>
@@ -711,7 +729,7 @@
                     <p>My research background is in how aging changes the brain's navigation systems, using neuroimaging, neurostimulation, virtual reality, and clinical assessments.</p>
                     <p>At the <a href="https://npresearchlab.com" target="_blank" rel="noopener">Neural Plasticity Research Lab</a>, first as an <a href="https://www.nsfgrfp.org/" target="_blank" rel="noopener">NSF Graduate Research Fellow</a> and then as a Research Scientist, I built the lab's first navigation research program from the ground up, securing $260K+ in competitive funding to support it. Over 6 years, I led and mentored a team of 16 researchers, enrolled 110+ participants, and built 5+ lab partnerships.</p>
                     <p>I hold a PhD in Neuroscience from Emory University and a BS in Neuroscience from the Georgia Institute of Technology, where I worked with Dr. Shella Keilholz in the <a href="https://sites.google.com/view/keilholz-lab/home" target="_blank" rel="noopener">Keilholz MIND Lab</a> on resting-state brain connectivity in ADHD, PTSD, and sleep disorders. There, I worked with open data from the start, co-authoring a <em>NeuroImage: Clinical</em> paper using the public ADHD-200 dataset, and led an independent, published thesis on hypersomnia and narcolepsy in collaboration with the Emory Brain Health Center.</p>
-                    <p>My research has led to 7 publications, 12 conference presentations, and 17 invited talks, all listed on my <a href="cv.html">cv</a>. I build in the open: tools and data on 7 GitHub repos and OSF, public before journal submission; MRI data organized in BIDS, the machine-readable community standard, and prepared for OpenNeuro; and preprints on bioRxiv and PsyArXiv.</p>
+                    <p>My research has led to 7 publications, 12 conference presentations, and 17 invited talks (<a href="cv.html">CV</a>).</p>
                 </div>
                 <aside class="rail">
                     <div class="rail-item">
@@ -732,8 +750,20 @@
                 </aside>
             </div>
 
+
+            <!-- 03 Open Science -->
+            <div class="section-head num-label" id="bio-open"><span class="num">03</span> Open Science</div>
+            <div class="prose wide os-intro"><p class="pull">Open science was never in my job description, but it has been the underlying motivation of my career.</p></div>
+            <ol class="os-track">
+              <li><span class="os-step">01 &middot; in the lab</span><h4>Lab practice</h4><p>Ran open-source workshops at our lab retreats and drafted data-management policies.</p></li>
+              <li><span class="os-step">02 &middot; code</span><h4>Tools</h4><p>Public on <a href="https://github.com/yasminebassil" target="_blank" rel="noopener">GitHub</a> before journal submission, like <a href="https://doi.org/10.5281/zenodo.18186892" target="_blank" rel="noopener">MR.Flow</a>.</p></li>
+              <li><span class="os-step">03 &middot; data</span><h4>Data</h4><p>Shared on <a href="https://osf.io/p4saf" target="_blank" rel="noopener">OSF</a>; MRI data organized in BIDS and prepared for OpenNeuro.</p></li>
+              <li><span class="os-step">04 &middot; papers</span><h4>Preprints</h4><p>On bioRxiv and PsyArXiv, before the journal version.</p></li>
+              <li><span class="os-step">05 &middot; community</span><h4>Brainhack ATL</h4><p>Founded Atlanta's first open neuroscience hackathon; co-authored the <a href="https://doi.org/10.1016/j.neuron.2021.04.001" target="_blank" rel="noopener"><em>Neuron</em> paper</a> on Brainhack's culture.</p></li>
+            </ol>
+
             <!-- 03 Projects & Programs -->
-            <div class="section-head num-label" id="bio-programs"><span class="num">03</span> Projects &amp; Programs</div>
+            <div class="section-head num-label" id="bio-programs"><span class="num">04</span> Projects &amp; Programs</div>
             <div class="split programs-intro">
                 <div class="prose">
                     <p class="pull">Program builder by design, with leadership across academic programs, nonprofits, hackathons, and student communities.</p>
@@ -803,7 +833,7 @@
             </div>
 
             <!-- 04 In my own words -->
-            <div class="section-head num-label"><span class="num">04</span> In My Own Words</div>
+            <div class="section-head num-label"><span class="num">05</span> In My Own Words</div>
             <div class="quotes">
                 <button type="button" class="quotes-btn quotes-prev" aria-label="Previous quote"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
                 <blockquote class="quote" aria-live="polite">
@@ -815,10 +845,10 @@
             <p class="quotes-count" aria-hidden="true">1/4</p>
 
             <!-- 05 Personal -->
-            <div class="section-head num-label" id="bio-personal"><span class="num">05</span> Personal</div>
+            <div class="section-head num-label" id="bio-personal"><span class="num">06</span> Personal</div>
             <div class="split">
                 <div class="prose">
-                    <p class="pull">Heart in Lebanon, feet in Atlanta, with a life full of music, food, plants, and movement.</p>
+                    <p class="pull">Heart in Lebanon, feet in Atlanta, with a life full of food, plants, and music.</p>
                     <p>I've moved back and forth between the US and Lebanon throughout my early life, ultimately settling in Atlanta in 2012. Being Lebanese is a central part of my identity, and I visit home yearly to see family and friends. I try to find a piece of Lebanon everywhere I go &mdash; cooking family recipes, scavenging local record stores for Arabic music, leading the dabke line, or finding small pockets of community in whatever city I'm in.</p>
                     <p>I love to cook, usually experimenting with dishes from all around the world. I'm an avid plant enthusiast and caretaker to 30+ indoor plants. When I'm exploring the city (by foot, bike, or public transit, preferably), you can usually find me at the discount section of my local plant store, thrift stores, book stores, or specialty grocery stores.</p>
                     <p>I'm a lover of all things <a href="music.html">creative</a>. I was recently a part of <a href="https://www.labratband.com" target="_blank" rel="noopener">la brat band</a>, on piano and lead vocals (and occasionally bass!), putting my classical training to good use. We had our <a href="https://labratband.com/" target="_blank" rel="noopener">debut show</a> last year. Otherwise, I love artistic endeavors in all forms, with my new favorite medium of pottery.</p>
@@ -849,7 +879,7 @@
             </div>
 
             <!-- 06 Currently -->
-            <div class="section-head num-label" id="bio-currently"><span class="num">06</span> Currently</div>
+            <div class="section-head num-label" id="bio-currently"><span class="num">07</span> Currently</div>
             <div class="now-grid">
                 <div class="now-item"><strong>What are you reading?</strong><a href="https://charisbooksandmore.com/book/9780295752297" target="_blank" rel="noopener">Queer World Making: Contemporary Middle Eastern Diasporic Art</a> by Andrew Gayed</div>
                 <div class="now-item"><strong>Current obsession?</strong>learning how to count from 1 to 10 in as many languages as I can</div>
@@ -862,7 +892,7 @@
             </div>
 
             <!-- 07 Places you can find me -->
-            <div class="section-head num-label" id="bio-contact"><span class="num">07</span> Places You Can Find Me</div>
+            <div class="section-head num-label" id="bio-contact"><span class="num">08</span> Places You Can Find Me</div>
             <div class="places">
                 <a href="cv.html" class="place place--wide place--cv">
                     <h3>CV</h3>
